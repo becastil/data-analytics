@@ -1,0 +1,61 @@
+{
+  "framework": "nextjs",
+  "buildCommand": "npm run build",
+  "devCommand": "npm run dev",
+  "installCommand": "npm install",
+  "outputDirectory": ".next",
+  "public": false,
+  "github": {
+    "enabled": true,
+    "autoAlias": true
+  },
+  "functions": {
+    "src/app/api/health/route.ts": {
+      "maxDuration": 10
+    },
+    "src/app/api/insights/route.ts": {
+      "maxDuration": 30
+    }
+  },
+  "regions": ["iad1"],
+  "env": {
+    "NEXT_PUBLIC_APP_NAME": "CSV Data Visualizer",
+    "NEXT_PUBLIC_ENABLE_AI_INSIGHTS": "true",
+    "NEXT_PUBLIC_ENABLE_EXPORT": "true",
+    "NEXT_PUBLIC_ENABLE_DARK_MODE": "true"
+  },
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/health",
+      "destination": "/api/health"
+    }
+  ]
+}

@@ -1,0 +1,598 @@
+import { ChartDefinition, ChartType, ChartCategory } from '@/types/charts';
+
+export const chartDefinitions: Record<ChartType, ChartDefinition> = {
+  // Basic Charts
+  'line': {
+    type: 'line',
+    category: 'basic',
+    name: 'Line Chart',
+    description: 'Shows trends over continuous data',
+    requiredDataTypes: { x: ['number', 'date'], y: ['number'] },
+    minDataPoints: 2,
+    supportedExports: ['png', 'svg', 'csv'],
+  },
+  'bar': {
+    type: 'bar',
+    category: 'basic',
+    name: 'Bar Chart',
+    description: 'Compares values across categories',
+    requiredDataTypes: { x: ['string', 'category'], y: ['number'] },
+    minDataPoints: 1,
+    supportedExports: ['png', 'svg', 'csv'],
+  },
+  'scatter': {
+    type: 'scatter',
+    category: 'basic',
+    name: 'Scatter Plot',
+    description: 'Shows relationship between two variables',
+    requiredDataTypes: { x: ['number'], y: ['number'] },
+    minDataPoints: 2,
+    supportedExports: ['png', 'svg', 'csv'],
+  },
+  'pie': {
+    type: 'pie',
+    category: 'basic',
+    name: 'Pie Chart',
+    description: 'Shows proportions of a whole',
+    requiredDataTypes: { labels: ['string'], values: ['number'] },
+    minDataPoints: 2,
+    supportedExports: ['png', 'svg'],
+  },
+  'area': {
+    type: 'area',
+    category: 'basic',
+    name: 'Area Chart',
+    description: 'Shows cumulative totals over time',
+    requiredDataTypes: { x: ['number', 'date'], y: ['number'] },
+    minDataPoints: 2,
+    supportedExports: ['png', 'svg', 'csv'],
+  },
+  'bubble': {
+    type: 'bubble',
+    category: 'basic',
+    name: 'Bubble Chart',
+    description: 'Scatter plot with size dimension',
+    requiredDataTypes: { x: ['number'], y: ['number'], size: ['number'] },
+    minDataPoints: 1,
+    supportedExports: ['png', 'svg', 'csv'],
+  },
+  'radar': {
+    type: 'radar',
+    category: 'basic',
+    name: 'Radar Chart',
+    description: 'Shows multivariate data on axes',
+    requiredDataTypes: { labels: ['string'], values: ['number'] },
+    minDataPoints: 3,
+    supportedExports: ['png', 'svg'],
+  },
+  'polar': {
+    type: 'polar',
+    category: 'basic',
+    name: 'Polar Chart',
+    description: 'Displays data in polar coordinates',
+    requiredDataTypes: { labels: ['string'], values: ['number'] },
+    minDataPoints: 3,
+    supportedExports: ['png', 'svg'],
+  },
+
+  // Advanced Statistical Charts
+  'histogram': {
+    type: 'histogram',
+    category: 'statistical',
+    name: 'Histogram',
+    description: 'Shows distribution of numerical data',
+    requiredDataTypes: { values: ['number'] },
+    minDataPoints: 10,
+    supportedExports: ['png', 'svg', 'csv'],
+    customOptions: { binSize: 10, showMean: true, showMedian: true },
+  },
+  'box': {
+    type: 'box',
+    category: 'statistical',
+    name: 'Box Plot',
+    description: 'Shows quartiles and outliers',
+    requiredDataTypes: { y: ['number'], x: ['string', 'category'] },
+    minDataPoints: 5,
+    supportedExports: ['png', 'svg', 'csv'],
+    customOptions: { showOutliers: true, showMean: false },
+  },
+  'violin': {
+    type: 'violin',
+    category: 'statistical',
+    name: 'Violin Plot',
+    description: 'Combines box plot with kernel density',
+    requiredDataTypes: { y: ['number'], x: ['string', 'category'] },
+    minDataPoints: 10,
+    supportedExports: ['png', 'svg'],
+    customOptions: { showQuartiles: true, kernelType: 'gaussian' },
+  },
+  'parallel-coordinates': {
+    type: 'parallel-coordinates',
+    category: 'statistical',
+    name: 'Parallel Coordinates',
+    description: 'Visualizes multivariate data',
+    requiredDataTypes: { values: ['number'] },
+    minDataPoints: 10,
+    maxDimensions: 20,
+    supportedExports: ['png', 'svg', 'html'],
+  },
+  'contour': {
+    type: 'contour',
+    category: 'statistical',
+    name: 'Contour Plot',
+    description: 'Shows 3D data on 2D surface',
+    requiredDataTypes: { x: ['number'], y: ['number'], z: ['number'] },
+    minDataPoints: 20,
+    supportedExports: ['png', 'svg'],
+  },
+  'density-heatmap': {
+    type: 'density-heatmap',
+    category: 'statistical',
+    name: 'Density Heatmap',
+    description: 'Shows data density with colors',
+    requiredDataTypes: { x: ['number'], y: ['number'] },
+    minDataPoints: 50,
+    supportedExports: ['png', 'svg'],
+  },
+  'distribution': {
+    type: 'distribution',
+    category: 'statistical',
+    name: 'Distribution Comparison',
+    description: 'Compares multiple distributions',
+    requiredDataTypes: { values: ['number'], labels: ['string'] },
+    minDataPoints: 20,
+    supportedExports: ['png', 'svg', 'csv'],
+  },
+  'qq-plot': {
+    type: 'qq-plot',
+    category: 'statistical',
+    name: 'Q-Q Plot',
+    description: 'Compares data to theoretical distribution',
+    requiredDataTypes: { values: ['number'] },
+    minDataPoints: 20,
+    supportedExports: ['png', 'svg'],
+  },
+  'ridge-plot': {
+    type: 'ridge-plot',
+    category: 'statistical',
+    name: 'Ridge Plot',
+    description: 'Shows distributions over categories',
+    requiredDataTypes: { values: ['number'], labels: ['string'] },
+    minDataPoints: 30,
+    supportedExports: ['png', 'svg'],
+  },
+  'hexbin': {
+    type: 'hexbin',
+    category: 'statistical',
+    name: 'Hexbin Plot',
+    description: 'Shows density with hexagonal bins',
+    requiredDataTypes: { x: ['number'], y: ['number'] },
+    minDataPoints: 100,
+    supportedExports: ['png', 'svg'],
+  },
+
+  // 3D Visualizations
+  '3d-scatter': {
+    type: '3d-scatter',
+    category: '3d',
+    name: '3D Scatter Plot',
+    description: 'Scatter plot in 3D space',
+    requiredDataTypes: { x: ['number'], y: ['number'], z: ['number'] },
+    minDataPoints: 10,
+    supportedExports: ['png', 'html'],
+    customOptions: { rotation: true, perspective: true },
+  },
+  '3d-surface': {
+    type: '3d-surface',
+    category: '3d',
+    name: '3D Surface Plot',
+    description: 'Surface representation of 3D data',
+    requiredDataTypes: { x: ['number'], y: ['number'], z: ['number'] },
+    minDataPoints: 25,
+    supportedExports: ['png', 'html'],
+    customOptions: { lighting: true, rotation: true },
+  },
+  '3d-mesh': {
+    type: '3d-mesh',
+    category: '3d',
+    name: '3D Mesh Plot',
+    description: 'Mesh representation with lighting',
+    requiredDataTypes: { x: ['number'], y: ['number'], z: ['number'] },
+    minDataPoints: 25,
+    supportedExports: ['png', 'html'],
+    customOptions: { lighting: true },
+  },
+  '3d-bar': {
+    type: '3d-bar',
+    category: '3d',
+    name: '3D Bar Chart',
+    description: 'Bar chart in 3D space',
+    requiredDataTypes: { x: ['string'], y: ['string'], z: ['number'] },
+    minDataPoints: 4,
+    supportedExports: ['png', 'html'],
+  },
+  '3d-ribbon': {
+    type: '3d-ribbon',
+    category: '3d',
+    name: '3D Ribbon Plot',
+    description: 'Ribbon visualization in 3D',
+    requiredDataTypes: { x: ['number'], y: ['number'], z: ['number'] },
+    minDataPoints: 20,
+    supportedExports: ['png', 'html'],
+  },
+  '3d-line': {
+    type: '3d-line',
+    category: '3d',
+    name: '3D Line Plot',
+    description: 'Line chart in 3D space',
+    requiredDataTypes: { x: ['number'], y: ['number'], z: ['number'] },
+    minDataPoints: 10,
+    supportedExports: ['png', 'html'],
+  },
+
+  // Geographic & Spatial
+  'choropleth': {
+    type: 'choropleth',
+    category: 'geographic',
+    name: 'Choropleth Map',
+    description: 'Geographic regions colored by data',
+    requiredDataTypes: { labels: ['string', 'geo'], values: ['number'] },
+    minDataPoints: 1,
+    supportedExports: ['png', 'svg', 'html'],
+    customOptions: { mapProjection: 'natural-earth', showBorders: true },
+  },
+  'scatter-map': {
+    type: 'scatter-map',
+    category: 'geographic',
+    name: 'Scatter Map',
+    description: 'Points plotted on geographic map',
+    requiredDataTypes: { lat: ['number'], lon: ['number'], values: ['number'] },
+    minDataPoints: 1,
+    supportedExports: ['png', 'html'],
+    customOptions: { zoom: 2 },
+  },
+  'density-map': {
+    type: 'density-map',
+    category: 'geographic',
+    name: 'Density Map',
+    description: 'Heat density on geographic map',
+    requiredDataTypes: { lat: ['number'], lon: ['number'] },
+    minDataPoints: 10,
+    supportedExports: ['png', 'html'],
+  },
+  'bubble-map': {
+    type: 'bubble-map',
+    category: 'geographic',
+    name: 'Bubble Map',
+    description: 'Sized bubbles on geographic map',
+    requiredDataTypes: { lat: ['number'], lon: ['number'], size: ['number'] },
+    minDataPoints: 1,
+    supportedExports: ['png', 'html'],
+  },
+  'flow-map': {
+    type: 'flow-map',
+    category: 'geographic',
+    name: 'Flow Map',
+    description: 'Shows movement between locations',
+    requiredDataTypes: { source: ['geo'], target: ['geo'], values: ['number'] },
+    minDataPoints: 1,
+    supportedExports: ['png', 'html'],
+  },
+  'heat-map-geo': {
+    type: 'heat-map-geo',
+    category: 'geographic',
+    name: 'Geographic Heatmap',
+    description: 'Heatmap overlay on map',
+    requiredDataTypes: { lat: ['number'], lon: ['number'], values: ['number'] },
+    minDataPoints: 20,
+    supportedExports: ['png', 'html'],
+  },
+
+  // Hierarchical & Network
+  'treemap': {
+    type: 'treemap',
+    category: 'hierarchical',
+    name: 'Treemap',
+    description: 'Nested rectangles showing hierarchy',
+    requiredDataTypes: { labels: ['string'], parent: ['string'], values: ['number'] },
+    minDataPoints: 2,
+    supportedExports: ['png', 'svg', 'html'],
+    customOptions: { drillDown: true },
+  },
+  'sunburst': {
+    type: 'sunburst',
+    category: 'hierarchical',
+    name: 'Sunburst Chart',
+    description: 'Radial hierarchy visualization',
+    requiredDataTypes: { labels: ['string'], parent: ['string'], values: ['number'] },
+    minDataPoints: 2,
+    supportedExports: ['png', 'svg', 'html'],
+    customOptions: { drillDown: true, maxDepth: 5 },
+  },
+  'sankey': {
+    type: 'sankey',
+    category: 'hierarchical',
+    name: 'Sankey Diagram',
+    description: 'Flow between nodes',
+    requiredDataTypes: { source: ['string'], target: ['string'], values: ['number'] },
+    minDataPoints: 2,
+    supportedExports: ['png', 'svg', 'html'],
+    customOptions: { linkType: 'curved' },
+  },
+  'network': {
+    type: 'network',
+    category: 'hierarchical',
+    name: 'Network Graph',
+    description: 'Nodes and edges visualization',
+    requiredDataTypes: { source: ['string'], target: ['string'] },
+    minDataPoints: 2,
+    supportedExports: ['png', 'svg', 'html'],
+  },
+  'chord': {
+    type: 'chord',
+    category: 'hierarchical',
+    name: 'Chord Diagram',
+    description: 'Circular relationship visualization',
+    requiredDataTypes: { source: ['string'], target: ['string'], values: ['number'] },
+    minDataPoints: 4,
+    supportedExports: ['png', 'svg'],
+  },
+  'icicle': {
+    type: 'icicle',
+    category: 'hierarchical',
+    name: 'Icicle Chart',
+    description: 'Rectangular hierarchy visualization',
+    requiredDataTypes: { labels: ['string'], parent: ['string'], values: ['number'] },
+    minDataPoints: 2,
+    supportedExports: ['png', 'svg'],
+  },
+  'dendrogram': {
+    type: 'dendrogram',
+    category: 'hierarchical',
+    name: 'Dendrogram',
+    description: 'Tree-like hierarchy diagram',
+    requiredDataTypes: { labels: ['string'], parent: ['string'] },
+    minDataPoints: 2,
+    supportedExports: ['png', 'svg'],
+  },
+  'force-directed': {
+    type: 'force-directed',
+    category: 'hierarchical',
+    name: 'Force-Directed Graph',
+    description: 'Physics-based network layout',
+    requiredDataTypes: { source: ['string'], target: ['string'] },
+    minDataPoints: 3,
+    supportedExports: ['png', 'svg', 'html'],
+  },
+
+  // Financial & Business
+  'candlestick': {
+    type: 'candlestick',
+    category: 'financial',
+    name: 'Candlestick Chart',
+    description: 'Stock price movements',
+    requiredDataTypes: { 
+      x: ['date'], 
+      open: ['number'], 
+      high: ['number'], 
+      low: ['number'], 
+      close: ['number'] 
+    },
+    minDataPoints: 5,
+    supportedExports: ['png', 'svg', 'csv'],
+    customOptions: { showVolume: true, movingAverages: [20, 50] },
+  },
+  'ohlc': {
+    type: 'ohlc',
+    category: 'financial',
+    name: 'OHLC Chart',
+    description: 'Open-High-Low-Close bars',
+    requiredDataTypes: { 
+      x: ['date'], 
+      open: ['number'], 
+      high: ['number'], 
+      low: ['number'], 
+      close: ['number'] 
+    },
+    minDataPoints: 5,
+    supportedExports: ['png', 'svg', 'csv'],
+  },
+  'waterfall': {
+    type: 'waterfall',
+    category: 'financial',
+    name: 'Waterfall Chart',
+    description: 'Sequential value changes',
+    requiredDataTypes: { labels: ['string'], values: ['number'] },
+    minDataPoints: 2,
+    supportedExports: ['png', 'svg', 'csv'],
+  },
+  'funnel': {
+    type: 'funnel',
+    category: 'financial',
+    name: 'Funnel Chart',
+    description: 'Conversion or process stages',
+    requiredDataTypes: { labels: ['string'], values: ['number'] },
+    minDataPoints: 2,
+    supportedExports: ['png', 'svg'],
+  },
+  'gauge': {
+    type: 'gauge',
+    category: 'financial',
+    name: 'Gauge Chart',
+    description: 'Single value indicator',
+    requiredDataTypes: { values: ['number'] },
+    minDataPoints: 1,
+    supportedExports: ['png', 'svg'],
+  },
+  'bullet': {
+    type: 'bullet',
+    category: 'financial',
+    name: 'Bullet Chart',
+    description: 'Performance against target',
+    requiredDataTypes: { values: ['number'] },
+    minDataPoints: 1,
+    supportedExports: ['png', 'svg'],
+  },
+  'kpi-card': {
+    type: 'kpi-card',
+    category: 'financial',
+    name: 'KPI Card',
+    description: 'Key performance indicator display',
+    requiredDataTypes: { values: ['number'] },
+    minDataPoints: 1,
+    supportedExports: ['png', 'html'],
+  },
+  'indicator': {
+    type: 'indicator',
+    category: 'financial',
+    name: 'Indicator',
+    description: 'Single metric with context',
+    requiredDataTypes: { values: ['number'] },
+    minDataPoints: 1,
+    supportedExports: ['png', 'svg'],
+  },
+
+  // Time Series & Animation
+  'animated-scatter': {
+    type: 'animated-scatter',
+    category: 'timeseries',
+    name: 'Animated Scatter Plot',
+    description: 'Scatter plot with time animation',
+    requiredDataTypes: { x: ['number'], y: ['number'], time: ['date', 'number'] },
+    minDataPoints: 10,
+    supportedExports: ['html', 'gif'],
+    customOptions: { autoPlay: true, loop: true, fps: 30 },
+  },
+  'animated-bar': {
+    type: 'animated-bar',
+    category: 'timeseries',
+    name: 'Animated Bar Chart',
+    description: 'Bar chart with time animation',
+    requiredDataTypes: { labels: ['string'], values: ['number'], time: ['date', 'number'] },
+    minDataPoints: 10,
+    supportedExports: ['html', 'gif'],
+    customOptions: { autoPlay: true, duration: 5000 },
+  },
+  'race-chart': {
+    type: 'race-chart',
+    category: 'timeseries',
+    name: 'Bar Chart Race',
+    description: 'Animated ranking over time',
+    requiredDataTypes: { labels: ['string'], values: ['number'], time: ['date', 'number'] },
+    minDataPoints: 20,
+    supportedExports: ['html', 'gif'],
+    customOptions: { autoPlay: true, duration: 10000 },
+  },
+  'timeline': {
+    type: 'timeline',
+    category: 'timeseries',
+    name: 'Timeline',
+    description: 'Events along time axis',
+    requiredDataTypes: { labels: ['string'], time: ['date'] },
+    minDataPoints: 2,
+    supportedExports: ['png', 'svg', 'html'],
+  },
+  'gantt': {
+    type: 'gantt',
+    category: 'timeseries',
+    name: 'Gantt Chart',
+    description: 'Project timeline visualization',
+    requiredDataTypes: { labels: ['string'], time: ['date'] },
+    minDataPoints: 2,
+    supportedExports: ['png', 'svg', 'html'],
+  },
+  'stream-graph': {
+    type: 'stream-graph',
+    category: 'timeseries',
+    name: 'Stream Graph',
+    description: 'Stacked area chart variation',
+    requiredDataTypes: { x: ['date', 'number'], y: ['number'], labels: ['string'] },
+    minDataPoints: 20,
+    supportedExports: ['png', 'svg'],
+  },
+  'calendar-heatmap': {
+    type: 'calendar-heatmap',
+    category: 'timeseries',
+    name: 'Calendar Heatmap',
+    description: 'Values displayed on calendar',
+    requiredDataTypes: { time: ['date'], values: ['number'] },
+    minDataPoints: 30,
+    supportedExports: ['png', 'svg'],
+  },
+};
+
+export const chartCategories: Record<ChartCategory, { name: string; description: string; icon: string }> = {
+  basic: {
+    name: 'Basic Charts',
+    description: 'Common chart types for general data visualization',
+    icon: 'BarChart3',
+  },
+  statistical: {
+    name: 'Statistical',
+    description: 'Advanced statistical and distribution visualizations',
+    icon: 'TrendingUp',
+  },
+  '3d': {
+    name: '3D Visualizations',
+    description: 'Three-dimensional data representations',
+    icon: 'Box',
+  },
+  geographic: {
+    name: 'Geographic',
+    description: 'Map-based and spatial visualizations',
+    icon: 'Map',
+  },
+  hierarchical: {
+    name: 'Hierarchical & Network',
+    description: 'Tree structures and relationship networks',
+    icon: 'GitBranch',
+  },
+  financial: {
+    name: 'Financial & Business',
+    description: 'Business metrics and financial data charts',
+    icon: 'DollarSign',
+  },
+  timeseries: {
+    name: 'Time Series & Animation',
+    description: 'Time-based and animated visualizations',
+    icon: 'Clock',
+  },
+};
+
+export function getChartsByCategory(category: ChartCategory): ChartDefinition[] {
+  return Object.values(chartDefinitions).filter(chart => chart.category === category);
+}
+
+export function getChartDefinition(type: ChartType): ChartDefinition {
+  return chartDefinitions[type];
+}
+
+export function validateDataForChart(
+  type: ChartType,
+  data: any[],
+  columns: Record<string, string>
+): { valid: boolean; errors: string[] } {
+  const definition = chartDefinitions[type];
+  const errors: string[] = [];
+
+  if (!definition) {
+    return { valid: false, errors: ['Unknown chart type'] };
+  }
+
+  // Check minimum data points
+  if (data.length < (definition.minDataPoints || 1)) {
+    errors.push(`Requires at least ${definition.minDataPoints} data points`);
+  }
+
+  // Check required data types
+  for (const [field, types] of Object.entries(definition.requiredDataTypes)) {
+    if (!columns[field]) {
+      errors.push(`Missing required field: ${field}`);
+    }
+  }
+
+  return {
+    valid: errors.length === 0,
+    errors,
+  };
+}

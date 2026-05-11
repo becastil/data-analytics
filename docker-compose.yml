@@ -1,0 +1,59 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runner
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_APP_URL=http://localhost:3000
+      - NEXT_PUBLIC_APP_NAME=CSV Data Visualizer
+      - NEXT_PUBLIC_ENABLE_AI_INSIGHTS=true
+      - NEXT_PUBLIC_ENABLE_EXPORT=true
+      - NEXT_PUBLIC_ENABLE_DARK_MODE=true
+      # Add your Anthropic API key here or use .env file
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+    volumes:
+      # For development, uncomment these lines
+      # - .:/app
+      # - /app/node_modules
+      # - /app/.next
+    networks:
+      - csv-visualizer
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+
+  # Development service
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: builder
+    command: npm run dev
+    ports:
+      - "3001:3000"
+    environment:
+      - NODE_ENV=development
+      - NEXT_PUBLIC_APP_URL=http://localhost:3001
+      - WATCHPACK_POLLING=true
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+    networks:
+      - csv-visualizer
+    profiles:
+      - development
+
+networks:
+  csv-visualizer:
+    driver: bridge
